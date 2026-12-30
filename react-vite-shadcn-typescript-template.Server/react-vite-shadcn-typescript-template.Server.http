@@ -1,0 +1,12 @@
+@host = https://localhost:7176
+
+GET {{host}}/api/auth/session
+Accept: application/json
+
+###
+
+# Expected 401 without a signed-in browser session.
+GET {{host}}/weatherforecast/
+Accept: application/json
+
+###
