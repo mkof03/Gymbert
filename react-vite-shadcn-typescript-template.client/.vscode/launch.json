@@ -1,0 +1,12 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Gymbert (Chrome)",
+      "type": "chrome",
+      "request": "launch",
+      "url": "https://localhost:65291",
+      "webRoot": "${workspaceFolder}"
+    }
+  ]
+}

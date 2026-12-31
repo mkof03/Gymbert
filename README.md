@@ -1,54 +1,50 @@
-# React + Vite + shadcn/ui + ASP.NET Core
+# Gymbert
 
-A starter template for building TypeScript frontends and ASP.NET Core APIs using a feature-based architecture.
+The gym bro who’s never there but always has something to say. Connect Hevy for a private reaction to a completed workout, ask how it compared and optionally continue in a Telegram bot. No dashboard, public feed or write access to Hevy.
 
-## Sign in and run locally
+## Try the local build
 
-Start with the [OAuth and OpenID Connect setup guide](docs/oauth.md). The template uses .NET 10 LTS, React and a confidential web client. ASP.NET Core handles the provider exchange and protects API endpoints by default. Development shows setup instructions until you configure a provider. Other environments require complete settings to start.
+Use the .NET 10 SDK or newer with the .NET 10 runtime, Node 22.18+, npm and SQL Server. Configure the server connection in ASP.NET Core user secrets as `ConnectionStrings:Gymbert` (or set `ConnectionStrings__Gymbert` in the server environment). Create the database and run the reviewed SQL scripts described in [storage](docs/storage.md) before launching. See [storage and existing data](docs/storage.md) first if you used the SQLite version. Use a trusted ASP.NET localhost HTTPS development certificate. From the repository root in PowerShell, run the following.
 
-## Project structure
+```powershell
+$client = 'react-vite-shadcn-typescript-template.client'
+$server = 'react-vite-shadcn-typescript-template.Server'
+npm.cmd --prefix $client ci
+npm.cmd --prefix $client run build
+dotnet run --project $server --launch-profile Gymbert
+```
 
-| Location | Purpose |
-| --- | --- |
-| [`react-vite-shadcn-typescript-template.client/`](react-vite-shadcn-typescript-template.client/) | React, TypeScript, Vite, and shadcn/ui frontend |
-| [`react-vite-shadcn-typescript-template.Server/`](react-vite-shadcn-typescript-template.Server/) | ASP.NET Core backend |
-| [`docs/`](docs/) | Reusable architecture, design, and technology guides |
+In Visual Studio, select **Gymbert (API + Web)** in the startup dropdown and press F5 to launch Swagger and the Vite frontend together. Choose Chrome as the server browser in Visual Studio.
 
-### Feature organization
+Open [Gymbert on localhost](https://localhost:65291). The Gymbert launch profile serves the built client and API together. If you need a development certificate, see [Microsoft's dev-certs guide](https://learn.microsoft.com/dotnet/core/tools/dotnet-dev-certs). For hot reload instead, stop the combined server, use the `api` launch profile and run `npm.cmd --prefix $client run dev` in another terminal. Vite proxies `/api` to port 7176.
 
-The frontend groups business code in `src/features/`. Application layout lives in `src/app/`, and reusable shadcn components, hooks, and utilities live in `src/shared/`. The shadcn configuration resolves to these shared locations.
+1. Select **Try the demo**. Enable personalized AI in Settings if a server API key is configured. Expand Bench Press and ask “Any PRs?” to check the evidence.
+2. Choose **Sample workout → More volume**. Weight drops from 80 to 70 kg while working volume increases by 690 kg. Try **Compare sets**, “What’s my estimated max?” and **Roast me**.
+3. Select **Try Telegram → Link simulator** and switch the channel to **Telegram demo**. Ask “Where were you?” Both sides of the exchange appear in the same thread.
+4. In Settings, pause workout messages. Direct replies still work. Clear history, unlink, or end the demo when finished.
 
-The backend groups service contracts, DTOs, and implementations in `Features/`. Controllers remain in the centralized `Controllers/` folder and delegate feature behavior to registered services.
+Every demo has a random account and an isolated server-side thread. The five sample workouts are independent, repeatable scenarios with fixed prior sessions. The simulator exercises channel handling locally. It uses fictional workouts and never calls Hevy or Telegram. OpenAI generation requires explicit AI opt-in in Settings. The demo requires Development, `Demo=true`, localhost and a loopback connection. End the demo to erase it. Closing a tab alone leaves its data on disk.
 
-Copy the appropriate `_TEMPLATE` directory when creating a feature, rename it, and retain the folders needed for the implementation.
+## Verify
 
-- [Frontend feature template](react-vite-shadcn-typescript-template.client/src/features/_TEMPLATE/README.md)
-- [Backend feature template](react-vite-shadcn-typescript-template.Server/Features/_TEMPLATE/README.md)
+```powershell
+npm.cmd --prefix $client run lint
+npm.cmd --prefix $client test
+npm.cmd --prefix $client run build
+dotnet test Server.Tests -c Release
+```
 
-Use the existing examples for reference:
+The app uses SQL Server through EF Core. The portable tests use the same EF store with a temporary SQLite database. On Windows, set `$env:GYMBERT_TEST_LOCALDB='1'` to run the suite against a fresh SQL Server LocalDB database initialized by the reviewed SSMS scripts. Both modes use fake HTTP handlers. They cover comparison logic, protected sessions, cross-account isolation, deletion, OAuth state and refresh, duplicate signed events, Telegram and the AI cap. No live provider calls or credentials are required.
 
-- [Dashboard frontend](react-vite-shadcn-typescript-template.client/src/features/dashboard/README.md)
-- [Authentication frontend](react-vite-shadcn-typescript-template.client/src/features/auth/README.md)
-- [Weather Forecast backend](react-vite-shadcn-typescript-template.Server/Features/WeatherForecast/README.md)
+## Next steps before launch
 
-## Development guides
+- Read [provider setup and test checklist](docs/oauth.md). Live accounts require a registered Hevy OAuth app. The local demo can run without one.
+- Review [SQL Server migration, data transition and key portability](docs/storage.md). Apply the reviewed SQL scripts to the intended database and provision durable keys before moving any existing data.
+- The team’s January 15 target leaves a day ahead of the [Hevy Labs deadline](https://www.hevyapp.com/labs/rules/). Each project can enter one main category. Funniest Idea is the strongest fit for this version. Live verification with a separate tester account is essential before submission.
 
-Start with the feature-based architecture guide when adding or organizing application code. Use the design guide and relevant technology guides for implementation details.
+## Code map
 
-### Architecture and design
+The React frontend uses TypeScript, Vite and the starter's shared shadcn components. See [client notes](react-vite-shadcn-typescript-template.client/README.md). ASP.NET Core owns credentials and persistence. The [chat feature](react-vite-shadcn-typescript-template.Server/Features/Chat/README.md) contains comparisons, fixtures, private replies, provider adapters and storage. Controllers handle auth, account actions and signed callbacks.
 
-- [Feature-Based Design](docs/architecture/feature-based-design.md) — feature ownership, frontend and backend structure, and feature README conventions.
-- [Design Guide](docs/design.md) — inclusive product design, accessibility, layout, interaction, and visual consistency.
 
-### Frontend
 
-- [React with Vite](docs/frontend/react-vite.md) — frontend framework and build tooling.
-- [shadcn/ui](docs/frontend/shadcn.md) — component selection, composition, and working with the shadcn MCP server.
-
-### Backend
-
-- [ASP.NET Core](docs/backend/aspnet.md) — backend framework and application foundations.
-- [Entity Framework Core](docs/backend/entity-framework.md) — database-first schema design, SQL scripts, and scaffolding.
-- [Serilog](docs/backend/serilog.md) — structured logging and configuration.
-
-The guides describe reusable project conventions and recommended workflows. Refer to the current application code for the setup and capabilities already implemented in this template.

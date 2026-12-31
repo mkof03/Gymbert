@@ -31,8 +31,6 @@ function developmentServer() {
       https: { cert, key: readFileSync(privateKey), passphrase },
       proxy: {
         '/api/': api,
-        '/signin-oidc': api,
-        '/weatherforecast': api,
       },
     }
   } finally {

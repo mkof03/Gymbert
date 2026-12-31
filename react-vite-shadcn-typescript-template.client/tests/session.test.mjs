@@ -12,6 +12,13 @@ test("session requests bypass caches and reject unexpected responses", async t =
   await assert.rejects(getSession(new AbortController().signal), { name: "ZodError" })
 })
 
+test("a demo session is explicitly distinguished from a live Hevy login", async t => {
+  const session = { configured: false, demoAvailable: true, csrfToken: "csrf",
+    user: { name: "Local demo", demo: true }, expiresInSeconds: 60 }
+  t.mock.method(globalThis, "fetch", async () => Response.json(session))
+  assert.deepEqual(await getSession(new AbortController().signal), session)
+})
+
 test("API requests stay same-origin and only writes include the CSRF header", async t => {
   const fetch = t.mock.method(globalThis, "fetch", async () => new Response())
   const api = createApiFetch("test-token", assert.fail)

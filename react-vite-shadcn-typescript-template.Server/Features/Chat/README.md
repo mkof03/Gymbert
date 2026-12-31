@@ -1,0 +1,6 @@
+# Chat
+
+- `Comparison.cs` matches exercise template IDs, groups working sets, excludes warmups and compares the most recent earlier matching session. Positive loads use kg × reps for volume and Epley for sets of 2–10 reps. A single rep uses its actual load. Bodyweight sets compare reps only. Mixed loaded and unloaded groups, negative assistance and non-rep work do not produce inferred weight records.
+- Weight, top-set reps at the same load and exercise volume must strictly beat the best equivalent result in available history to qualify as a PR. First observations establish baselines. Estimated max changes are descriptive only.
+- `Fixtures.cs` builds demo-only examples. `Providers.cs` exchanges codes, rotates tokens and maps Hevy responses. Both feed the same comparison logic.
+- `Conversation.cs` handles intent selection, safe replies, bot sends and queued workouts. `Store.cs` defines `IStore`. [EfStore](../../Data/EfStore.cs) uses a factory for short-lived SQL Server contexts. The [scaffolded GymbertContext](../../Data/DatabaseContext/GymbertContext.cs) maps the database-first schema, which is versioned through reviewed SQL scripts. See [setup](../../../docs/oauth.md) and [storage](../../../docs/storage.md).

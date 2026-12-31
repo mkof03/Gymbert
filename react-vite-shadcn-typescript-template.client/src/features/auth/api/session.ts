@@ -1,9 +1,9 @@
 import { z } from "zod"
 
 const sessionSchema = z.object({
-  configured: z.boolean(),
+  configured: z.boolean(), demoAvailable: z.boolean(),
   csrfToken: z.string().min(1),
-  user: z.object({ name: z.string() }).nullable(),
+  user: z.object({ name: z.string(), demo: z.boolean() }).nullable(),
   expiresInSeconds: z.number().nullable(),
 })
 

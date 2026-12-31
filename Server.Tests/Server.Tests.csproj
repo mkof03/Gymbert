@@ -7,7 +7,13 @@
     <IsTestProject>true</IsTestProject>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../react-vite-shadcn-typescript-template.Server/react-vite-shadcn-typescript-template.Server.csproj" />
+    <Content Include="../docs/Gymbert-InitialSqlServer.sql" Link="DatabaseScripts/Gymbert-InitialSqlServer.sql" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../docs/Gymbert-ChatMessages.sql" Link="DatabaseScripts/Gymbert-ChatMessages.sql" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\react-vite-shadcn-typescript-template.Server\Gymbert.Server.csproj" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.16" />
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.16" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <PackageReference Include="xunit" Version="2.9.3" />

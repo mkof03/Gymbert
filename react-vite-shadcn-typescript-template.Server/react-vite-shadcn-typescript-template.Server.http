@@ -1,12 +1,10 @@
-@host = https://localhost:7176
+@host = https://localhost:65291
 
 GET {{host}}/api/auth/session
 Accept: application/json
 
 ###
 
-# Expected 401 without a signed-in browser session.
-GET {{host}}/weatherforecast/
+# Returns 401 without a browser session.
+GET {{host}}/api/chat
 Accept: application/json
-
-###

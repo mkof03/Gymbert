@@ -1,4 +1,6 @@
-# Entity Framework: Database-First Design
+# Entity Framework database-first reference
+
+Gymbert uses this database-first workflow. See [Gymbert's SQL Server setup](../storage.md) for the project-specific scaffold command, connection configuration and schema scripts.
 
 ## Purpose
 

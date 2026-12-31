@@ -1,0 +1,17 @@
+[
+  {
+    "Name": "Gymbert (API + Web)",
+    "Projects": [
+      {
+        "Path": "react-vite-shadcn-typescript-template.Server\\Gymbert.Server.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      },
+      {
+        "Path": "react-vite-shadcn-typescript-template.client\\Gymbert.client.esproj",
+        "Action": "StartWithoutDebugging",
+        "DebugTarget": "Gymbert (Chrome)"
+      }
+    ]
+  }
+]

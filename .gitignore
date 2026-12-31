@@ -361,3 +361,7 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# Gymbert local private storage
+App_Data/
+*.db-shm
+*.db-wal
